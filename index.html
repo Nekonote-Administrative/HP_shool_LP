@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>行政書士のホームページを半日で作成 | 日本語で指示するだけのHP制作講座 | Pascaline</title>
+<meta name="description" content="開業直後の行政書士向けに、日本語で指示するだけでホームページが完成する講座です。受講料約38,000円・所要3.5時間で公開URLまで完成。ファイルは完全に受講者が所有するため、業者依存のリスクがありません。定員3名の少人数制。現役行政書士が監修。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Shippori+Mincho:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   CSS Variables & Reset
+   ═══════════════════════════════════════ */
+:root {
+  --navy: #1A3A5C;
+  --navy-deep: #0F2340;
+  --navy-mid: #244B6E;
+  --navy-light: #3A6B94;
+  --amber: #C8872E;
+  --amber-bright: #E09A33;
+  --amber-glow: #F0B04A;
+  --cream: #FAF8F4;
+  --cream-warm: #F3EFE7;
+  --sand: #E8E0D0;
+  --warm-gray: #9A9185;
+  --pale-amber: #F5E6C8;
+  --ice-blue: #E8EDF2;
+  --deep-green: #1B6B3A;
+  --text: #1A1A1A;
+  --text-muted: #5A5A5A;
+  --text-light: #E8E4DC;
+  --success: #2D7A4E;
+  --danger: #B84444;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --shadow-soft: 0 4px 24px rgba(26, 58, 92, 0.08);
+  --shadow-md: 0 8px 40px rgba(26, 58, 92, 0.12);
+  --shadow-lg: 0 16px 64px rgba(26, 58, 92, 0.16);
+  --font-body: 'Noto Sans JP', sans-serif;
+  --font-display: 'Shippori Mincho', serif;
+  --max-w: 1120px;
+  --section-pad: clamp(64px, 10vw, 120px);
+}
+
+*, *::before, *::after {
+  margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* Noise Texture Overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  filter: url(#grain);
+  opacity: 0.04;
+  z-index: 9999;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 40px);
+}
+
+/* ═══════════════════════════════════════
+   Scroll Reveal Animation
+   ═══════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0; transform: translateX(-32px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-right {
+  opacity: 0; transform: translateX(32px);
+  transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+}
+.reveal-scale {
+  opacity: 0; transform: scale(0.94);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal-left.visible, .reveal-right.visible, .reveal-scale.visible {
+  opacity: 1; transform: none;
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ═══════════════════════════════════════
+   Section Heading
+   ═══════════════════════════════════════ */
+.section-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--navy);
+  margin-bottom: 20px;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+.section-heading::after {
+  content: ''; display: block;
+  width: 0; height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-bright));
+  border-radius: 2px; margin-top: 16px;
+  transition: width 0.8s 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible .section-heading::after,
+.reveal-left.visible .section-heading::after,
+.reveal-right.visible .section-heading::after,
+.reveal-scale.visible .section-heading::after {
+  width: 60px;
+}
+
+/* Dark sections: white accent line */
+.solution .section-heading::after,
+.final-cta .section-heading::after {
+  background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.3));
+}
+
+.section-sub {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 640px;
+  line-height: 1.9;
+}
+
+/* ═══════════════════════════════════════
+   Sticky Header
+   ═══════════════════════════════════════ */
+.sticky-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 52px;
+  background: rgba(15, 35, 64, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(16px, 4vw, 32px);
+  z-index: 1000;
+  transform: translateY(-100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.sticky-header.visible { transform: translateY(0); }
+.sticky-header-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+}
+.sticky-header-logo img {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.footer-logo img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+.sticky-header-cta {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.8rem; font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 100px;
+  transition: background 0.3s;
+}
+.sticky-header-cta:hover { background: var(--amber-bright); }
+
+/* ═══════════════════════════════════════
+   0. HERO — ファーストビュー
+   ═══════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 40%, var(--navy-mid) 100%);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 20%, rgba(200, 135, 46, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(58, 107, 148, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Geometric accent */
+.hero::after {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  max-width: 700px;
+  max-height: 700px;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(200, 135, 46, 0.15);
+  border: 1px solid rgba(200, 135, 46, 0.3);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--amber-glow);
+  margin-bottom: 32px;
+  animation: fadeInDown 0.8s 0.2s both;
+}
+
+.hero-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber-glow);
+  animation: pulse-dot 2s infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
+  max-width: 700px;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s 0.3s both;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 em {
+  font-style: normal;
+  color: var(--amber-glow);
+  position: relative;
+}
+
+.hero-sub {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: rgba(255,255,255,0.7);
+  max-width: 560px;
+  line-height: 1.9;
+  margin-bottom: 16px;
+  animation: fadeInUp 0.8s 0.5s both;
+}
+
+.hero-action-row {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex-wrap: wrap;
+  margin-bottom: 40px;
+  animation: fadeInUp 0.8s 0.6s both;
+}
+
+.hero-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 0;
+}
+
+.hero-action-row .hero-cta {
+  animation: none;
+}
+
+.hero-note svg {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--amber) 0%, var(--amber-bright) 100%);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 18px 40px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(200, 135, 46, 0.3);
+  animation: fadeInUp 0.8s 0.7s both;
+  position: relative; overflow: hidden;
+}
+
+.hero-cta:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(200, 135, 46, 0.5);
+}
+
+/* CTA Shimmer Effect */
+.hero-cta::after, .btn-primary-lg::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 50%; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  animation: shimmer 4s infinite 2s;
+}
+@keyframes shimmer { 0% { left: -100%; } 100% { left: 200%; } }
+
+/* CTA Attention Pulse */
+@keyframes attention-pulse {
+  0%, 100% { box-shadow: 0 4px 24px rgba(200, 135, 46, 0.3); }
+  50% { box-shadow: 0 4px 48px rgba(200, 135, 46, 0.6), 0 0 0 4px rgba(200, 135, 46, 0.15); }
+}
+.hero-cta.pulse { animation: attention-pulse 1s ease-in-out 2; }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  animation: fadeInUp 0.8s 0.9s both;
+}
+
+.hero-stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--amber-glow);
+}
+
+.hero-stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 2px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════
+   1. PROBLEM — 問題提起
+   ═══════════════════════════════════════ */
+.problem {
+  padding: var(--section-pad) 0;
+  background: var(--cream);
+}
+
+.problem-story {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 56px);
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.problem-story::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--danger), var(--amber));
+}
+
+.problem-story-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--danger);
+  margin-bottom: 16px;
+}
+
+.problem-story blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+
+.problem-story p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.checklist {
+  display: grid;
+  gap: 16px;
+  max-width: 640px;
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.checklist-item .check-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: rgba(184, 68, 68, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checklist-item .check-icon svg {
+  width: 14px;
+  height: 14px;
+  color: var(--danger);
+}
+
+/* ═══════════════════════════════════════
+   2. SOLUTION — 解決策
+   ═══════════════════════════════════════ */
+.solution {
+  padding: var(--section-pad) 0;
+  background: var(--navy-deep);
+  position: relative;
+  overflow: hidden;
+}
+
+.solution::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120%;
+  height: 100%;
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(200,135,46,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.solution .section-label { color: var(--amber-glow); }
+.solution .section-heading { color: #fff; }
+.solution .section-sub { color: rgba(255,255,255,0.55); }
+
+.do-dont {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+  margin-bottom: 64px;
+}
+
+@media (max-width: 640px) {
+  .do-dont { grid-template-columns: 1fr; }
+}
+
+.do-dont-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 40px);
+}
+
+.do-dont-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.do-card h3 { color: var(--amber-glow); }
+.dont-card h3 { color: rgba(255,255,255,0.35); }
+
+.do-dont-card ul {
+  list-style: none;
+  display: grid;
+  gap: 16px;
+}
+
+.do-dont-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.75);
+}
+
+.do-dont-card li svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.do-card li svg { color: var(--amber-glow); }
+.dont-card li svg { color: rgba(255,255,255,0.2); }
+
+/* Before / After */
+.ba-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 24px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .ba-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .ba-arrow { transform: rotate(90deg); }
+}
+
+.ba-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 36px);
+}
+
+.ba-card h4 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 20px;
+}
+
+.ba-before h4 { color: rgba(255,255,255,0.35); }
+.ba-after h4 { color: var(--amber-glow); }
+
+.ba-card ul {
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+
+.ba-card li {
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.6;
+  padding-left: 20px;
+  position: relative;
+}
+
+.ba-before li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: rgba(255,255,255,0.2);
+}
+
+.ba-after li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--amber-glow);
+  font-weight: 700;
+}
+
+.ba-arrow {
+  color: var(--amber);
+  text-align: center;
+}
+
+/* ═══════════════════════════════════════
+   3. COMPARE — 競合比較表
+   ═══════════════════════════════════════ */
+.compare {
+  padding: var(--section-pad) 0;
+  background: var(--cream);
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-top: 48px;
+  margin-bottom: 48px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.92rem;
+}
+
+.compare-table thead {
+  background: var(--navy);
+}
+
+.compare-table th {
+  padding: 18px 20px;
+  text-align: left;
+  color: rgba(255,255,255,0.7);
+  font-weight: 500;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.compare-table th:last-child {
+  color: var(--amber-glow);
+  font-weight: 700;
+}
+
+.compare-table td {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--sand);
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.compare-table tr:last-child td { border-bottom: none; }
+
+.compare-table td:first-child {
+  font-weight: 700;
+  color: var(--navy);
+  white-space: nowrap;
+}
+
+.compare-table td:last-child {
+  background: rgba(200, 135, 46, 0.04);
+  font-weight: 500;
+}
+
+.compare-table .icon-yes {
+  color: var(--success);
+  font-weight: 700;
+}
+
+.compare-table .icon-no {
+  color: var(--danger);
+  opacity: 0.6;
+}
+
+.compare-table .icon-partial {
+  color: var(--amber);
+}
+
+.roi-box {
+  background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy) 100%);
+  border-radius: var(--radius-lg);
+  padding: clamp(32px, 5vw, 48px);
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .roi-box { grid-template-columns: 1fr; gap: 24px; }
+}
+
+.roi-box h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.roi-box p {
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+
+.roi-calc {
+  background: rgba(255,255,255,0.06);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.roi-calc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+}
+
+.roi-calc-row + .roi-calc-row {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.roi-calc-row span:last-child {
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+.roi-calc-total {
+  border-top: 2px solid var(--amber) !important;
+  margin-top: 8px;
+  padding-top: 12px !important;
+}
+
+.roi-calc-total span:last-child {
+  color: var(--amber-glow) !important;
+  font-size: 1.1rem;
+}
+
+/* ═══════════════════════════════════════
+   4. CURRICULUM — カリキュラム
+   ═══════════════════════════════════════ */
+.curriculum {
+  padding: var(--section-pad) 0;
+  background: #fff;
+}
+
+.timeline {
+  margin-top: 48px;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 23px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--amber), var(--navy-light));
+}
+
+@media (max-width: 640px) {
+  .timeline::before { left: 15px; }
+}
+
+.timeline-item {
+  display: flex;
+  gap: 24px;
+  padding-bottom: 28px;
+  position: relative;
+}
+
+.timeline-dot {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--sand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--navy);
+  z-index: 1;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+@media (max-width: 640px) {
+  .timeline-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 0.65rem;
+  }
+  .timeline-item { gap: 16px; }
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #fff;
+}
+
+.timeline-content {
+  padding-top: 10px;
+}
+
+.timeline-content h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.timeline-content p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.timeline-content .timeline-time {
+  font-size: 0.78rem;
+  color: var(--amber);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.curriculum-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+
+@media (max-width: 768px) {
+  .curriculum-features { grid-template-columns: 1fr; }
+}
+
+.curriculum-feature {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 3vw, 36px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Card top gradient bar */
+.trust-card, .curriculum-feature {
+  position: relative;
+  overflow: hidden;
+}
+.trust-card::before, .curriculum-feature::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--amber), var(--amber-bright));
+}
+
+.curriculum-feature-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+}
+
+.curriculum-feature-icon svg {
+  color: var(--amber-glow);
+}
+
+.curriculum-feature h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.curriculum-feature p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════
+   5. GALLERY — 成果物ギャラリー
+   ═══════════════════════════════════════ */
+.gallery {
+  padding: var(--section-pad) 0;
+  background: var(--cream-warm);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+@media (max-width: 768px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+}
+
+.gallery-card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s;
+}
+
+.gallery-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.gallery-thumb {
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+}
+.gallery-card:hover .gallery-thumb { transform: scale(1.05); }
+
+.gallery-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(45deg, transparent 45%, rgba(255,255,255,0.03) 45%, rgba(255,255,255,0.03) 55%, transparent 55%);
+  background-size: 20px 20px;
+}
+
+.gallery-thumb-text {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.35);
+  text-align: center;
+  z-index: 1;
+}
+
+.gallery-thumb-text svg {
+  display: block;
+  margin: 0 auto 8px;
+  opacity: 0.3;
+}
+
+.gallery-card-body {
+  padding: 24px;
+}
+
+.gallery-card-body h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 4px;
+}
+
+.gallery-card-body p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ═══════════════════════════════════════
+   6. PRICING — 費用
+   ═══════════════════════════════════════ */
+.pricing {
+  padding: var(--section-pad) 0;
+  background: #fff;
+}
+
+.pricing-card {
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 60%, var(--navy-mid) 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  max-width: 680px;
+  margin: 48px auto 0;
+  position: relative;
+}
+
+.pricing-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(200,135,46,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.pricing-header {
+  padding: clamp(32px, 5vw, 48px);
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.pricing-amount {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 3.2rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.pricing-amount small {
+  font-size: 0.4em;
+  font-weight: 400;
+  opacity: 0.5;
+}
+
+.pricing-note {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.45);
+}
+
+.pricing-breakdown {
+  padding: clamp(28px, 4vw, 40px);
+}
+
+.pricing-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  font-size: 0.92rem;
+  color: rgba(255,255,255,0.65);
+}
+
+.pricing-row + .pricing-row {
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.pricing-row span:last-child {
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+}
+
+.pricing-row-total {
+  border-top: 2px solid var(--amber) !important;
+  margin-top: 8px;
+  padding-top: 16px !important;
+  font-size: 1rem !important;
+}
+
+.pricing-row-total span:last-child {
+  color: var(--amber-glow) !important;
+  font-size: 1.15rem;
+}
+
+.pricing-bonus {
+  background: rgba(200,135,46,0.08);
+  margin: 0 clamp(28px, 4vw, 40px) clamp(28px, 4vw, 40px);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+
+.pricing-bonus h4 {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--amber-glow);
+  margin-bottom: 8px;
+  letter-spacing: 0.06em;
+}
+
+.pricing-bonus ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.pricing-bonus li {
+  font-size: 0.88rem;
+  color: rgba(255,255,255,0.6);
+  padding-left: 18px;
+  position: relative;
+}
+
+.pricing-bonus li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--amber-glow);
+  font-size: 0.8em;
+}
+
+.pricing-cta-wrap {
+  text-align: center;
+  padding: 0 clamp(28px, 4vw, 40px) clamp(32px, 5vw, 48px);
+}
+
+.pricing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--amber), var(--amber-bright));
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 18px 48px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(200, 135, 46, 0.3);
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+}
+
+.pricing-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(200, 135, 46, 0.45);
+}
+
+.pricing-safety {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.35);
+  margin-top: 12px;
+}
+
+/* ═══════════════════════════════════════
+   7. ROADMAP — ロードマップ
+   ═══════════════════════════════════════ */
+.roadmap {
+  padding: var(--section-pad) 0;
+  background: var(--cream);
+}
+
+.roadmap-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 48px;
+  position: relative;
+}
+
+@media (max-width: 768px) {
+  .roadmap-steps { grid-template-columns: 1fr; }
+}
+
+.roadmap-step {
+  background: #fff;
+  padding: clamp(28px, 3vw, 40px);
+  position: relative;
+  border: 1px solid var(--sand);
+}
+
+.roadmap-step:first-child {
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+}
+
+.roadmap-step:last-child {
+  border-radius: 0 var(--radius-lg) var(--radius-lg) 0;
+}
+
+@media (max-width: 768px) {
+  .roadmap-step:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .roadmap-step:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+}
+
+.roadmap-step.active {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+
+.roadmap-step-level {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--amber);
+  margin-bottom: 12px;
+}
+
+.roadmap-step.active .roadmap-step-level {
+  color: var(--amber-glow);
+}
+
+.roadmap-step h4 {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.roadmap-step.active h4 { color: #fff; }
+
+.roadmap-step p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.roadmap-step.active p { color: rgba(255,255,255,0.55); }
+
+.roadmap-step-price {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.roadmap-step.active .roadmap-step-price {
+  color: var(--amber-glow);
+}
+
+.roadmap-step-tag {
+  display: inline-block;
+  background: var(--amber);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  position: absolute;
+  top: -10px;
+  left: 24px;
+}
+
+/* ═══════════════════════════════════════
+   8. TRUST — 講師・会社
+   ═══════════════════════════════════════ */
+.trust {
+  padding: var(--section-pad) 0;
+  background: #fff;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 48px;
+}
+
+@media (max-width: 768px) {
+  .trust-grid { grid-template-columns: 1fr; }
+}
+
+.trust-card {
+  background: var(--cream);
+  border-radius: var(--radius-lg);
+  padding: clamp(28px, 4vw, 40px);
+}
+
+.trust-card-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.trust-card-icon svg {
+  color: var(--amber-glow);
+}
+
+.trust-card h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+
+.trust-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════
+   9. FAQ
+   ═══════════════════════════════════════ */
+.faq {
+  padding: var(--section-pad) 0;
+  background: var(--cream);
+}
+
+.faq-list {
+  margin-top: 48px;
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 20px 24px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  line-height: 1.5;
+}
+
+.faq-q:hover { background: rgba(26, 58, 92, 0.02); }
+
+.faq-q svg {
+  flex-shrink: 0;
+  transition: transform 0.3s;
+  color: var(--amber);
+}
+
+.faq-item.open .faq-q svg {
+  transform: rotate(45deg);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.faq-item.open .faq-a {
+  max-height: 300px;
+}
+
+.faq-a-inner {
+  padding: 0 24px 20px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ═══════════════════════════════════════
+   10. FINAL CTA
+   ═══════════════════════════════════════ */
+.final-cta {
+  padding: var(--section-pad) 0;
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy) 50%, var(--navy-mid) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.final-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 50% 100%, rgba(200,135,46,0.08) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.final-cta .container { position: relative; z-index: 1; }
+
+.final-cta h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.final-cta > .container > p {
+  font-size: 1rem;
+  color: #fff;
+  margin-bottom: 40px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.final-cta-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 48px;
+}
+
+.btn-primary-lg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--amber), var(--amber-bright));
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 20px 56px;
+  border-radius: 100px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 24px rgba(200, 135, 46, 0.35);
+  width: 100%;
+  max-width: 420px;
+  position: relative; overflow: hidden;
+}
+
+.btn-primary-lg:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 40px rgba(200, 135, 46, 0.5);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.7);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: 100px;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+  width: 100%;
+  max-width: 420px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+.final-cta-sub {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.final-cta-sub a {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.4);
+  transition: color 0.3s;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.final-cta-sub a:hover { color: var(--amber-glow); }
+
+/* ═══════════════════════════════════════
+   Footer
+   ═══════════════════════════════════════ */
+footer {
+  background: var(--navy-deep);
+  padding: 56px 0 32px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+.footer-heading {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.5);
+  letter-spacing: 0.08em;
+  margin-bottom: 16px;
+}
+.footer-text {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.8;
+}
+.footer-links { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.35);
+  transition: color 0.3s;
+}
+.footer-links a:hover { color: var(--amber-glow); }
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  text-align: center;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.2);
+}
+
+/* ═══════════════════════════════════════
+   Utility
+   ═══════════════════════════════════════ */
+.text-center { text-align: center; }
+.mx-auto { margin-left: auto; margin-right: auto; }
+.mt-s { margin-top: 24px; }
+
+/* ═══════════════════════════════════════
+   prefers-reduced-motion
+   ═══════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale { transition: none; opacity: 1; transform: none; filter: none; }
+  .hero-cta::after, .btn-primary-lg::after { animation: none; }
+  .hero-cta.pulse { animation: none; }
+  * { animation-duration: 0.01ms !important; }
+}
+
+/* ═══════════════════════════════════════
+   Images & Lottie
+   ═══════════════════════════════════════ */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero-bg-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.18;
+  filter: brightness(0.7);
+}
+.hero-lottie {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(200px, 30vw, 400px);
+  height: clamp(200px, 30vw, 400px);
+  opacity: 0.12;
+  z-index: 1;
+  pointer-events: none;
+}
+@media (max-width: 768px) {
+  .hero-lottie { display: none; }
+}
+.do-dont-card {
+  position: relative;
+  overflow: hidden;
+}
+.do-card-lottie {
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  width: 80px;
+  height: 80px;
+  opacity: 0.12;
+  pointer-events: none;
+}
+.section-lottie {
+  width: 64px;
+  height: 64px;
+  display: block;
+  margin: 0 auto 16px;
+}
+.section-lottie-sm {
+  width: 48px;
+  height: 48px;
+}
+.section-lottie-inline {
+  width: 40px;
+  height: 40px;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.curriculum-photo {
+  margin-top: 48px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.curriculum-photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.gallery-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.instructor-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--pale-amber);
+  margin-bottom: 16px;
+}
+.final-cta-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.final-cta-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.12;
+  filter: brightness(0.4);
+}
+.cta-scroll-lottie {
+  width: 32px;
+  height: 32px;
+  margin: 24px auto 0;
+  opacity: 0.5;
+}
+.pricing-lottie {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.6;
+}
+.roadmap-lottie {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 48px;
+  height: 48px;
+  opacity: 0.4;
+  pointer-events: none;
+}
+</style>
+<script src="https://unpkg.com/@dotlottie/player-component@2/dist/dotlottie-player.mjs" type="module"></script>
+</head>
+
+<body>
+
+<!-- SVG Noise Filter -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true">
+  <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+</svg>
+
+<!-- Sticky Header -->
+<header class="sticky-header" id="stickyHeader">
+  <span class="sticky-header-logo"><img src="assets/logo.webp" alt="Pascaline" width="28" height="28">Pascaline</span>
+  <a href="https://lin.ee/9J70sp0" target="_blank" rel="noopener" class="sticky-header-cta">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+    相談する
+  </a>
+</header>
+
+<!-- ═══════════════ 0. HERO ═══════════════ -->
+<section class="hero" id="top">
+  <div class="hero-grid"></div>
+  <div class="hero-bg-img">
+    <picture>
+      <source srcset="assets/hero_mobile.webp" media="(max-width: 768px)">
+      <img src="assets/hero.webp" alt="" width="1920" height="1071" fetchpriority="high">
+    </picture>
+  </div>
+  <dotlottie-player class="hero-lottie" src="https://lottie.host/ff0b0b80-f418-4887-b06f-d9528f2dfc96/lHam3Zcq1n.lottie" background="transparent" speed="0.5" loop autoplay></dotlottie-player>
+  <div class="container">
+    <div class="hero-badge">行政書士の業務を知る開発会社が運営</div>
+
+    <h1>業者が消えても、<br>あなたの<em>ホームページ</em>は<br>消えない。</h1>
+
+    <p class="hero-sub">まだホームページがない方も、今の業者に不満がある方も——半日で、あなた自身が管理するホームページを一緒に作ります。日本語で話しかけるだけ。コードは一行も書きません。</p>
+
+    <div class="hero-action-row">
+      <p class="hero-note">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        パソコンが苦手でも大丈夫
+      </p>
+
+      <a href="#pricing" class="hero-cta">
+      費用と日程を確認する
+      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+    </a>
+    </div>
+
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">3名</div>
+        <div class="hero-stat-label">1回あたりの定員</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">半日</div>
+        <div class="hero-stat-label">約3.5時間で完成</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">維持費0円</div>
+        <div class="hero-stat-label">ホームページの公開・維持</div>
+      </div>
+    </div>
+    <dotlottie-player class="cta-scroll-lottie" src="https://lottie.host/f3069934-1cf3-4de9-b911-ab835e506216/ab6tFHHBD5.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 1. PROBLEM ═══════════════ -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">よくあるご相談</div>
+      <h2 class="section-heading">「ホームページが突然消えた」<br>——実際にあった話です。</h2>
+    </div>
+
+    <div class="problem-story reveal reveal-delay-1">
+      <div class="problem-story-label">よろず支援拠点に寄せられた相談事例より</div>
+      <blockquote>
+        「開業時に5万円でホームページを作ってもらった業者と、突然連絡が取れなくなりました。サーバーもドメインも業者名義で、ログイン情報もわかりません。ホームページは表示されなくなり、1年かけて蓄積した検索順位もゼロになりました。」
+      </blockquote>
+      <p>——これは珍しい話ではありません。格安のHP制作業者が廃業・音信不通になるケースは、全国のよろず支援拠点で毎年相談が寄せられています。</p>
+    </div>
+
+    <div class="reveal reveal-delay-2" style="margin-top: 8px;">
+      <p style="font-weight: 700; color: var(--navy); margin-bottom: 20px;">こんな不安はありませんか？</p>
+      <div class="checklist">
+        <div class="checklist-item">
+          <span class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>名刺交換のあと、相手にスマホで事務所名を検索されても何も出てこない</span>
+        </div>
+        <div class="checklist-item">
+          <span class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>業者に頼むと15〜40万円と言われて、手が出ない</span>
+        </div>
+        <div class="checklist-item">
+          <span class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>更新のたびに業者に連絡して費用がかかるのが嫌だ</span>
+        </div>
+        <div class="checklist-item">
+          <span class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>融資面談で「ホームページはお持ちですか？」と聞かれて、言葉に詰まった</span>
+        </div>
+        <div class="checklist-item">
+          <span class="check-icon"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg></span>
+          <span>自分で作りたいけれど、何から始めればいいかわからない</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 2. SOLUTION ═══════════════ -->
+<section class="solution" id="solution">
+  <div class="container">
+    <div class="reveal-left">
+      <div class="section-label">この講座の特徴</div>
+      <h2 class="section-heading">あなたが「やること」は、<br>たったこれだけです。</h2>
+      <p class="section-sub">難しい操作は一切ありません。講師が隣でサポートしながら、3つのシンプルな作業だけで、あなたの事務所のホームページが完成します。</p>
+    </div>
+
+    <div class="do-dont reveal-left reveal-delay-1">
+      <div class="do-dont-card do-card">
+        <h3>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9 12l2 2 4-4"/></svg>
+          当日やること
+        </h3>
+        <ul>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            好きな色を選ぶ
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            日本語で修正を指示する
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path d="M5 13l4 4L19 7"/></svg>
+            ボタンを1回クリックして公開
+          </li>
+        </ul>
+        <dotlottie-player class="do-card-lottie" src="https://lottie.host/2492123a-84a2-4ea2-bb9e-71a781d087d9/ZboEJ7c7e5.lottie" background="transparent" speed="0.8" loop autoplay></dotlottie-player>
+      </div>
+      <div class="do-dont-card dont-card">
+        <h3>
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/></svg>
+          やらないこと
+        </h3>
+        <ul>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            コードを書く
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            サーバーの設定
+          </li>
+          <li>
+            <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            デザインツールの操作
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ba-grid reveal-left reveal-delay-2">
+      <div class="ba-card ba-before">
+        <h4>受講前</h4>
+        <ul>
+          <li>名刺交換のあと「ホームページは？」と聞かれてうまく答えられない</li>
+          <li>融資面談でHPの有無を聞かれるたびに焦る</li>
+          <li>業者に頼む予算はないが、自分では何から始めていいかわからない</li>
+        </ul>
+      </div>
+      <div class="ba-arrow">
+        <svg width="40" height="40" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M13 7l5 5-5 5M6 12h12"/></svg>
+      </div>
+      <div class="ba-card ba-after">
+        <h4>受講後</h4>
+        <ul>
+          <li>「ホームページ見てください」と自信を持って名刺にURLを載せられる</li>
+          <li>業者の顔色をうかがわず、思いついた時に自分で更新できる自由</li>
+          <li>ファイルはすべて自分のもの。維持費ゼロで安心</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 3. COMPARE ═══════════════ -->
+<section class="compare" id="compare">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">比較</div>
+      <h2 class="section-heading">ホームページを作る方法は<br>いくつかあります。</h2>
+      <p class="section-sub">それぞれの違いを整理しました。あなたに合った方法を選んでください。</p>
+    </div>
+
+    <div class="compare-table-wrap reveal reveal-delay-1">
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>比較項目</th>
+            <th>制作会社・フリーランス<br>に外注</th>
+            <th>Wix・ペライチなどの<br>テンプレート型</th>
+            <th>本講座</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>初期費用</td>
+            <td>15〜40万円</td>
+            <td>月額1,500〜5,000円</td>
+            <td><strong>約38,000円<small>（税込）</small></strong></td>
+          </tr>
+          <tr>
+            <td>更新費用</td>
+            <td>都度 5,000〜30,000円</td>
+            <td>月額を払い続ける</td>
+            <td><span class="icon-yes">0円（自分で更新）</span></td>
+          </tr>
+          <tr>
+            <td>ファイルの所有権</td>
+            <td><span class="icon-no">業者が管理</span></td>
+            <td><span class="icon-no">解約で消える</span></td>
+            <td><span class="icon-yes">あなたが完全所有</span></td>
+          </tr>
+          <tr>
+            <td>自分で更新できる</td>
+            <td><span class="icon-no">業者に依頼が必要</span></td>
+            <td><span class="icon-partial">テンプレート範囲内</span></td>
+            <td><span class="icon-yes">自由に更新可能</span></td>
+          </tr>
+          <tr>
+            <td>成果物</td>
+            <td>ホームページのみ</td>
+            <td>ホームページのみ</td>
+            <td><span class="icon-yes">HP＋制作スキル</span></td>
+          </tr>
+          <tr>
+            <td>検索エンジン<br>（ドメインパワー）</td>
+            <td><span class="icon-yes">蓄積可能</span></td>
+            <td><span class="icon-no">蓄積されにくい</span></td>
+            <td><span class="icon-yes">蓄積可能</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="roi-box reveal reveal-delay-2">
+      <div>
+        <h3>受講料は、2年で回収できます。</h3>
+        <p>業者に更新を依頼し続ける場合、年間で少なくとも1.5〜9万円の費用がかかります。本講座を一度受講すれば、以降の更新費用はゼロ。受講料は2年以内に回収できる計算です。</p>
+      </div>
+      <div class="roi-calc">
+        <div class="roi-calc-row">
+          <span>業者の更新費用（年間）</span>
+          <span>15,000〜90,000円</span>
+        </div>
+        <div class="roi-calc-row">
+          <span>5年間の合計</span>
+          <span>75,000〜450,000円</span>
+        </div>
+        <div class="roi-calc-row roi-calc-total">
+          <span>本講座の受講料</span>
+          <span>約38,000円（1回のみ）</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 4. CURRICULUM ═══════════════ -->
+<section class="curriculum" id="curriculum">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">当日の流れ</div>
+      <h2 class="section-heading">半日で、ここまで完成します。</h2>
+      <p class="section-sub">全10ステップ。AIが生成し、あなたが確認して修正を指示する——このサイクルを繰り返して、あなただけのホームページを仕上げます。</p>
+    </div>
+
+    <div class="timeline reveal reveal-delay-1">
+      <div class="timeline-item">
+        <div class="timeline-dot">1</div>
+        <div class="timeline-content">
+          <h4>講座のご案内・AIの概要説明</h4>
+          <p>AIでどんなことができるのか、実例を交えてご紹介します。</p>
+          <div class="timeline-time">10分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">2</div>
+        <div class="timeline-content">
+          <h4>デモサイトで完成イメージを確認</h4>
+          <p>複数の業種のサンプルサイトを見て、「こういうものが作れる」を体感します。</p>
+          <div class="timeline-time">30分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">3</div>
+        <div class="timeline-content">
+          <h4>ブランドカラー・フォント選び</h4>
+          <p>業種別のカラーパレットから、事務所のイメージに合う色とフォントを選びます。</p>
+          <div class="timeline-time">15分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">4</div>
+        <div class="timeline-content">
+          <h4>AIへの指示文を確認</h4>
+          <p>事前に講師が準備した指示文を、あなたの事務所に合わせて微調整します。</p>
+          <div class="timeline-time">15分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">5</div>
+        <div class="timeline-content">
+          <h4>自分でAIにサイトを生成させる</h4>
+          <p>あなた自身がボタンを押して、AIにサイトを作らせます。この「自分で動かす」体験が大切です。</p>
+          <div class="timeline-time">10分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">6</div>
+        <div class="timeline-content">
+          <h4>みんなの結果を見学</h4>
+          <p>他の受講者のサイトも見て、アイデアをもらいます。</p>
+          <div class="timeline-time">10分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">7</div>
+        <div class="timeline-content">
+          <h4>修正サイクル（3〜4回）</h4>
+          <p>「ここをこう変えて」と日本語で指示するだけ。AIが修正します。納得いくまで繰り返します。</p>
+          <div class="timeline-time">50分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">8</div>
+        <div class="timeline-content">
+          <h4>画像の選定・差し替え</h4>
+          <p>サイトに使う画像を選び、差し替えます。</p>
+          <div class="timeline-time">20分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">9</div>
+        <div class="timeline-content">
+          <h4>インターネット上に公開</h4>
+          <p>完成したサイトをインターネット上に公開します。ここがクライマックスです。</p>
+          <div class="timeline-time">20分</div>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot">10</div>
+        <div class="timeline-content">
+          <h4>完成発表・今後のご案内</h4>
+          <p>完成したサイトをみんなで鑑賞。今後の更新方法やコミュニティについてご案内します。</p>
+          <div class="timeline-time">15分</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="curriculum-photo reveal reveal-delay-1">
+      <img src="assets/course.webp" alt="講座の様子 — 少人数でPCを操作する受講者" width="600" height="426" loading="lazy">
+    </div>
+
+    <div class="curriculum-features reveal reveal-delay-2">
+      <div class="curriculum-feature">
+        <div class="curriculum-feature-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h4>定員3名の少人数制</h4>
+        <p>1人ひとりに60分以上の個別対応時間を確保するため、1回3名に限定しています。</p>
+      </div>
+      <div class="curriculum-feature">
+        <div class="curriculum-feature-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+        </div>
+        <h4>あなた専用の指示文を事前準備</h4>
+        <p>受講1週間前に、あなたの業務内容に合わせた指示文を講師が作成します。当日はそれを微調整するだけ。</p>
+      </div>
+      <div class="curriculum-feature">
+        <div class="curriculum-feature-icon">
+          <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h4>事前オンラインサポート</h4>
+        <p>受講前に30分のオンラインセットアップ会を実施。当日までに必要な準備を一緒に済ませます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 5. GALLERY ═══════════════ -->
+<section class="gallery" id="gallery">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">制作例</div>
+      <h2 class="section-heading">こんなサイトが作れます。</h2>
+      <p class="section-sub">実際にAIで生成し、インターネット上に公開されているデモサイトです。クリックして実物をご覧ください。</p>
+    </div>
+
+    <div class="gallery-grid">
+      <a href="https://wandering-union-47e3.trmtikko.workers.dev/" target="_blank" rel="noopener" class="gallery-card reveal-right reveal-delay-1">
+        <div class="gallery-thumb">
+          <div class="gallery-thumb-text">
+            <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            サイトを見る →
+          </div>
+        </div>
+        <div class="gallery-card-body">
+          <h4>行政書士事務所サイト（デモ1）</h4>
+          <p>AIで生成したホームページの実例です</p>
+        </div>
+      </a>
+      <a href="https://example-erena.pascalinekasane.com/" target="_blank" rel="noopener" class="gallery-card reveal-right reveal-delay-2">
+        <div class="gallery-thumb">
+          <div class="gallery-thumb-text">
+            <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            サイトを見る →
+          </div>
+        </div>
+        <div class="gallery-card-body">
+          <h4>行政書士事務所サイト（デモ2）</h4>
+          <p>異なるテーマカラーのデザイン例</p>
+        </div>
+      </a>
+      <a href="https://example-sato.pascalinekasane.com/" target="_blank" rel="noopener" class="gallery-card reveal-right reveal-delay-3">
+        <div class="gallery-thumb">
+          <div class="gallery-thumb-text">
+            <svg width="32" height="32" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
+            サイトを見る →
+          </div>
+        </div>
+        <div class="gallery-card-body">
+          <h4>行政書士事務所サイト（デモ3）</h4>
+          <p>業務内容に合わせたカスタマイズ例</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 6. TRUST ═══════════════ -->
+<section class="trust" id="trust">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">運営について</div>
+      <h2 class="section-heading">行政書士の業務を知る<br>開発会社が運営しています。</h2>
+    </div>
+
+    <div class="trust-grid">
+      <div class="trust-card reveal reveal-delay-1">
+        <div class="trust-card-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h4>株式会社Pascaline</h4>
+        <p>福岡県の公的インキュベーション施設「e-ZUKAトライバレーセンター」に入居し、士業向けITサービスを展開しています。行政書士の業務プロセスを理解した上で、AIを活用した業務効率化ツールの設計・開発を行っています。</p>
+      </div>
+      <div class="trust-card reveal reveal-delay-2">
+        <img class="instructor-photo" src="assets/instructor.webp" alt="講師 寺元歩" width="120" height="120" loading="lazy">
+        <h4>講師・監修: 寺元 歩（行政書士）</h4>
+        <p>現役の行政書士がカリキュラムを監修し、講師を務めます。「行政書士が本当に必要とするホームページ」を知っているからこそ、実務に役立つ内容をお届けできます。行政書士法に配慮した表現チェックも行います。</p>
+      </div>
+      <div class="trust-card reveal reveal-delay-3">
+        <div class="trust-card-icon">
+          <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <h4>受講後もつながるコミュニティ（任意加入）</h4>
+        <p>月額2,980円（任意加入・いつでも解約可）の行政書士×AIコミュニティで、受講後も質問・情報交換ができます。AI活用のヒントや業務効率化の最新情報をお届けします。初月無料。</p>
+      </div>
+      <div class="trust-card reveal reveal-delay-4">
+        <div class="trust-card-icon">
+          <dotlottie-player class="section-lottie-sm" src="https://lottie.host/9577c5bf-1136-4cb6-b55f-5ca5ae3873f6/80TKWS6mp1.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>
+        </div>
+        <h4>安心の返金ポリシー</h4>
+        <p>開催7日前までのキャンセルは全額返金いたします。万が一、当日に完成しなかった場合も、事後サポートで完成まで責任をもってお手伝いします。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 7. PRICING ═══════════════ -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="reveal text-center">
+      <div class="section-label">費用</div>
+      <h2 class="section-heading">必要な費用は、<br>すべてお伝えします。</h2>
+      <p class="section-sub mx-auto">受講料以外に必要な費用も含め、すべて事前にお伝えします。隠れたコストはありません。</p>
+    </div>
+
+    <div class="pricing-card reveal-scale reveal-delay-1">
+      <div class="pricing-header">
+        <div class="pricing-amount">38,000<small>円（税込・総額）</small></div>
+        <div class="pricing-note">ホームページの維持・公開費用はかかりません</div>
+      </div>
+      <div class="pricing-breakdown">
+        <div class="pricing-row">
+          <span>講座受講料（3.5時間・ハンズオン）</span>
+          <span>35,000円</span>
+        </div>
+        <div class="pricing-row">
+          <span>AI利用料（受講月のみ）</span>
+          <span>約3,000円</span>
+        </div>
+        <div class="pricing-row pricing-row-total">
+          <span>合計（これ以外の費用はかかりません）</span>
+          <span>約38,000円</span>
+        </div>
+      </div>
+      <div class="pricing-bonus">
+        <h4><dotlottie-player class="section-lottie-inline" src="https://lottie.host/a45ee4ce-18d0-481e-90ad-3f8103804afe/68v23a0yRr.lottie" background="transparent" speed="1" loop autoplay></dotlottie-player>受講料に含まれるもの</h4>
+        <ul>
+          <li>3.5時間のハンズオン講座（定員3名） <span style="font-size:0.78rem;opacity:0.5">※ 業者に依頼した場合の相場: 15〜40万円</span></li>
+          <li>あなたの事務所のホームページ（公開済み）</li>
+          <li>事前セットアップ会（30分・オンライン）</li>
+          <li>あなた専用の指示文テンプレート</li>
+          <li>行政書士×AIコミュニティ 初月無料（任意加入・いつでも解約可）</li>
+        </ul>
+      </div>
+      <div style="background:rgba(45,122,78,0.12);margin:0 clamp(28px,4vw,40px) 16px;border-radius:var(--radius);padding:16px 24px;display:flex;align-items:flex-start;gap:12px;">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="var(--success)" stroke-width="2" style="flex-shrink:0;margin-top:2px"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div style="font-size:0.85rem;color:rgba(255,255,255,0.7);line-height:1.6;">
+          <strong style="color:rgba(255,255,255,0.9)">完成保証付き</strong> — 万が一、当日中に完成しなかった場合も、追加費用なしで完成までサポートします。<br>
+          <span style="opacity:0.6">※ 広告宣伝費として確定申告で経費計上が可能です。</span>
+        </div>
+      </div>
+      <div style="background:rgba(200,135,46,0.06);margin:0 clamp(28px,4vw,40px) clamp(28px,4vw,40px);border-radius:var(--radius);padding:20px 24px;text-align:center;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--amber-glow);letter-spacing:0.06em;margin-bottom:8px;">次回開催</div>
+        <div style="font-size:1.1rem;font-weight:700;color:#fff;margin-bottom:4px;">日程調整中（LINEでお知らせします）</div>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.5);">福岡県飯塚市 e-ZUKAトライバレーセンター / 定員3名・先着順</div>
+      </div>
+      <div class="pricing-cta-wrap">
+        <a href="https://lin.ee/9J70sp0" target="_blank" rel="noopener" class="pricing-cta">
+          LINEで席を確保する
+          <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <p class="pricing-safety">AI利用料は受講月の1ヶ月のみでOKです ※独自ドメイン取得の場合は年間約1,500円が別途かかります</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 7. ROADMAP ═══════════════ -->
+<section class="roadmap" id="roadmap">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">成長ロードマップ</div>
+      <h2 class="section-heading">ホームページ制作は、<br>入口にすぎません。</h2>
+      <p class="section-sub">AIを活用して業務を効率化するスキルを、段階的に身につけられます。</p>
+    </div>
+
+    <div class="roadmap-steps reveal-left reveal-delay-1">
+      <div class="roadmap-step active">
+        <span class="roadmap-step-tag">今回の講座</span>
+        <dotlottie-player class="roadmap-lottie" src="https://lottie.host/2f28f024-7944-461c-8945-192ac12debe7/z0MLPwxdhJ.lottie" background="transparent" speed="0.8" loop autoplay></dotlottie-player>
+        <div class="roadmap-step-level">LEVEL 1 — 初級</div>
+        <h4>ホームページ制作</h4>
+        <p>AIを使って、自分の事務所のホームページを半日で作成・公開します。</p>
+        <div class="roadmap-step-price">35,000円</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-step-level">LEVEL 2 — 中級</div>
+        <h4>Google Workspace活用</h4>
+        <p>予約管理・顧客管理など、日常業務をGoogle Workspaceで自動化します。</p>
+        <div class="roadmap-step-price">詳細は準備中</div>
+      </div>
+      <div class="roadmap-step">
+        <div class="roadmap-step-level">LEVEL 3 — 上級</div>
+        <h4>LINE連携・業務自動化</h4>
+        <p>LINE連携による自動返信や、より高度な業務自動化を実装します。</p>
+        <div class="roadmap-step-price">詳細は準備中</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 9. FAQ ═══════════════ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="reveal text-center">
+      <div class="section-label">よくあるご質問</div>
+      <h2 class="section-heading">ご不明な点はありますか？</h2>
+    </div>
+
+    <div class="faq-list reveal reveal-delay-1">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          AIツールへの加入は必要ですか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">はい、受講当日にAIツール（月額約3,000円）が必要です。ただし、受講月の1ヶ月のみの加入で問題ありません。どのAIツールを使うか、加入方法なども含めて事前セットアップ会で一緒に行いますのでご安心ください。ChatGPTよりも長い文章を正確に作成できるツールを採用しています。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          WindowsでもMacでも受講できますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">はい、どちらでも受講いただけます。会社のパソコンをお使いの場合は、ソフトウェアのインストールが可能かどうか事前にご確認ください。事前セットアップ会で動作確認も行います。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          パソコンが苦手ですが大丈夫ですか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">大丈夫です。コードを書く必要はなく、日本語で修正を指示するだけです。定員3名の少人数制で、講師がお一人ずつ丁寧にサポートします。受講前の事前セットアップ会（30分・オンライン）への参加を特におすすめしています。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          当日中に完成しなかったらどうなりますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">万が一完成しなかった場合は、事後サポートで完成まで責任をもってお手伝いいたします。追加費用はかかりません。また、月額コミュニティ（初月無料）でも質問いただけます。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          受講後、自分でホームページを更新できますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">はい、受講中に学んだ方法で、ご自身で更新できます。AIに「ここをこう変えて」と日本語で指示するだけです。月額コミュニティでも更新方法のサポートを行っています。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          キャンセルはできますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">開催7日前までのキャンセルは全額返金いたします。7日前を過ぎてからのキャンセルは、受講料の50%を返金いたします。日程の振替も可能ですので、お気軽にご相談ください。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          対面ですか？オンラインですか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">対面での開催を基本としています。福岡県飯塚市のe-ZUKAトライバレーセンターで開催予定です。講師が画面を一緒に見ながらサポートすることで、確実に完成までたどり着けます。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          受講後にかかるランニングコストはありますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">ホームページの公開・維持費用は無料です。ご自身で内容を更新する際にAIツール（月約3,000円・必要な月のみ）を使用します。独自ドメインを取得する場合は年間約1,500円が別途かかります。月額コミュニティ（2,980円/月）は任意加入で、いつでも解約できます。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          すでにホームページがありますが受講できますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">はい、もちろんです。現在のホームページに満足されていない場合や、自分で管理できるホームページに切り替えたい場合にも最適です。既存サイトのデザインを参考にしながら、新しいサイトを制作できます。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          行政書士法の広告規制に配慮していますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">はい。カリキュラムは現役の行政書士（寺元歩）が監修しており、AIが生成したホームページの文言が行政書士法施行規則の広告規制に抵触しないよう、表現チェックを講座内で行います。誇大広告や品位を害する表現にならないよう配慮しています。</div></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">
+          定員がいっぱいの場合はどうなりますか？
+          <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a-inner">次回の開催日を優先的にご案内いたします。また、「自分で作る時間がない」という方には、受託制作サービス（35,000円〜）もご用意しています。LINEでお気軽にお問い合わせください。</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ 10. FINAL CTA ═══════════════ -->
+<section class="final-cta" id="contact">
+  <div class="final-cta-bg">
+    <img src="assets/cta_bg.webp" alt="" width="750" height="247" loading="lazy">
+  </div>
+  <div class="container">
+    <div class="reveal">
+      <h2>あなたの事務所のホームページ、<br>一緒に作りませんか？</h2>
+      <p style="color:#fff">まずはLINEからお申し込みください。<br>日程のご相談や質問も、LINEで受け付けています。</p>
+    </div>
+
+    <div class="final-cta-buttons reveal reveal-delay-1">
+      <a href="https://lin.ee/9J70sp0" target="_blank" rel="noopener" class="btn-primary-lg">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.349 0 .63.285.63.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/></svg>
+        LINEで相談する
+      </a>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-top:8px">定員3名・先着順 ｜ 日程のご相談もLINEで承ります</p>
+      <a href="https://lin.ee/9J70sp0" target="_blank" rel="noopener" class="btn-secondary">
+        自分で作る時間がない方 → 受託制作について相談する
+      </a>
+    </div>
+
+    <div class="final-cta-sub reveal reveal-delay-2">
+      <a href="#">まずコミュニティから試す（初月無料）</a>
+      <a href="tel:08079888595">お電話でのお問い合わせ（080-7988-8595）</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">
+          <img src="assets/logo.webp" alt="Pascaline" width="36" height="36">
+          <span class="footer-heading" style="margin-bottom:0">運営会社</span>
+        </div>
+        <div class="footer-text">
+          株式会社Pascaline（Pascaline, Inc.）<br>
+          士業向けITサービス事業<br>
+          〒820-0066 福岡県飯塚市幸袋576-14<br>
+          e-ZUKAトライバレーセンターA201号室<br>
+          代表取締役社長 寺元 一耕<br>
+          設立 2026年1月26日
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">サービス</div>
+        <ul class="footer-links">
+          <li><a href="#pricing">HP制作講座（初級）</a></li>
+          <li><a href="#contact">受託制作サービス</a></li>
+          <li><a href="#roadmap">中級・上級講座</a></li>
+          <li><a href="#contact">月額コミュニティ</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">お問い合わせ</div>
+        <ul class="footer-links">
+          <li><a href="https://lin.ee/9J70sp0" target="_blank" rel="noopener">LINEで問い合わせ</a></li>
+          <li><a href="tel:08079888595">TEL: 080-7988-8595</a></li>
+          <li><a href="#">プライバシーポリシー</a></li>
+          <li><a href="#">特定商取引法に基づく表記</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 株式会社Pascaline — 行政書士の業務を知る開発会社
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════ JavaScript ═══════════════ -->
+<script>
+// Scroll Reveal (updated to include new reveal variants)
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => revealObserver.observe(el));
+
+// FAQ Accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+
+    // Toggle current
+    if (!isOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+});
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// Sticky Header
+const stickyHeader = document.getElementById('stickyHeader');
+const heroSection = document.querySelector('.hero');
+let lastScrollY = 0;
+let heroHeight = heroSection?.offsetHeight || 600;
+
+window.addEventListener('scroll', () => {
+  const currentScrollY = window.scrollY;
+  if (currentScrollY > heroHeight) {
+    if (currentScrollY < lastScrollY) {
+      stickyHeader.classList.add('visible');
+    } else {
+      stickyHeader.classList.remove('visible');
+    }
+  } else {
+    stickyHeader.classList.remove('visible');
+  }
+  lastScrollY = currentScrollY;
+}, { passive: true });
+
+// CTA Attention Pulse
+setTimeout(() => {
+  document.querySelector('.hero-cta')?.classList.add('pulse');
+}, 3000);
+</script>
+
+</body>
+</html>
